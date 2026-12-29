@@ -107,7 +107,9 @@ public class ServiceAbonnement {
             throws SaisieException, SQLException {
         // La liste est triée par date de fin : le dernier abonnement est en premier
         Abonnement dernier = dao.listerParVehicule(vehicule.getImmatriculation()).get(0);
-        return dernier.renouveler(aujourdhui, lirePrix(vehicule.getType()));
+              dernier.renouveler();
+        return new Abonnement(dernier.getDateDebut(), dernier.getDateFin(),
+                lirePrix(vehicule.getType()), vehicule);
     }
 
     public void enregistrerRenouvellement(Abonnement nouveau) throws SQLException {
