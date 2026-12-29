@@ -3,8 +3,8 @@ package metier;
 import java.time.LocalDate;
 
 public class Abonnement {
-    private final LocalDate dateDebut;
-    private final LocalDate dateFin;
+    private  LocalDate dateDebut;
+    private  LocalDate dateFin;
     private final int montant;
     private final Vehicule vehicule;
 
@@ -40,9 +40,11 @@ public class Abonnement {
         return date.isBefore(dateDebut) ? "À venir" : "Expiré";
     }
 
-    /** Crée l'abonnement suivant. Celui-ci n'est pas modifié. */
-    public Abonnement renouveler(LocalDate aujourdhui, int prix) {
-        LocalDate debut = dateFin.isBefore(aujourdhui) ? aujourdhui : dateFin.plusDays(1);
-        return new Abonnement(debut, calculerDateFin(debut), prix, vehicule);
+       /** Passe à la période suivante : le lendemain de la fin, ou aujourd'hui si c'est expiré. */
+    public void renouveler() {
+        LocalDate aujourdhui = LocalDate.now();
+        dateDebut = dateFin.isBefore(aujourdhui) ? aujourdhui : dateFin.plusDays(1);
+        dateFin = calculerDateFin(dateDebut);
     }
-}
+    }
+
