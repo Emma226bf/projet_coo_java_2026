@@ -51,6 +51,7 @@ public class ServiceAbonnement {
         }
         int prix = lirePrix(type);
         LocalDate debut = lireDate(dateDebut);
+        verifierPeriode(debut);
         LocalDate fin = Abonnement.calculerDateFin(debut);
 
         // Le téléphone identifie une seule personne
@@ -136,10 +137,30 @@ public class ServiceAbonnement {
         }
     }
 
+    /** Un nouvel abonnement commence entre aujourd'hui et dans un an. */
+    private void verifierPeriode(LocalDate debut) throws SaisieException {
+        LocalDate aujourdhui = LocalDate.now();
+        if (debut.isBefore(aujourdhui)) {
+            throw new SaisieException(Champ.DATE, "La date de début est déjà passée.");
+        }
+        if (debut.isAfter(aujourdhui.plusYears(1))) {
+            throw new SaisieException(Champ.DATE, "La date de début est à plus d’un an.");
+        }
+    }
+
+    /** Lettres, avec espaces, tirets et apostrophes, comme « N'Diaye » ou « Jean-Paul ». */
+    private String verifierNom(Champ champ, String libelle, String texte) throws SaisieException {
+        String valeur = obligatoire(champ, libelle, texte);
+        if (!valeur.matches("\\p{L}[\\p{L}\\p{M} '’-]*")) {
+            throw new SaisieException(champ, libelle + " incorrect : lettres uniquement.");
+        }
+        return valeur;
+    }
+
     private Proprietaire verifierProprietaire(String nom, String prenom, String telephone)
             throws SaisieException {
-        String nomPropre = obligatoire(Champ.NOM, "Nom", nom);
-        String prenomPropre = obligatoire(Champ.PRENOM, "Prénom", prenom);
+        String nomPropre = verifierNom(Champ.NOM, "Nom", nom);
+        String prenomPropre = verifierNom(Champ.PRENOM, "Prénom", prenom);
         String numero = obligatoire(Champ.TELEPHONE, "Téléphone", telephone)
                 .replaceAll("\\s", "").replaceFirst("^(\\+|00)226", "");
         if (!numero.matches("[0-9]{8}")) {

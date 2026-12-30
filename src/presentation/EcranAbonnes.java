@@ -217,8 +217,13 @@ public class EcranAbonnes extends JPanel {
         activerBoutons();
     }
 
+    /** Tant qu'un formulaire est ouvert, la liste est bloquée : on ne change pas d'abonné. */
     private void activerBoutons() {
-        boolean choisi = table.getSelectedRow() >= 0;
+        boolean libre = !zone.isVisible();
+        boolean choisi = libre && table.getSelectedRow() >= 0;
+        table.setEnabled(libre);
+        recherche.setEnabled(libre);
+        ajouter.setEnabled(libre);
         modifier.setEnabled(choisi);
         renouveler.setEnabled(choisi);
     }
@@ -253,6 +258,7 @@ public class EcranAbonnes extends JPanel {
         zone.removeAll();
         zone.add(panneau);
         zone.setVisible(true);
+        activerBoutons();
         revalidate();
         repaint();
         // La liste rétrécit : on garde la ligne choisie visible
@@ -264,6 +270,7 @@ public class EcranAbonnes extends JPanel {
     void fermerPanneau() {
         zone.removeAll();
         zone.setVisible(false);
+        activerBoutons();
         afficherMessage(" ", Style.VERT);
         revalidate();
         repaint();
