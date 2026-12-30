@@ -8,9 +8,11 @@ public class AccueilRespo extends JPanel {
         setLayout(new BorderLayout());
 
         JTabbedPane onglets = new JTabbedPane(SwingConstants.BOTTOM);
-        onglets.addTab("Stats", new EcranStats.page());
-        onglets.addTab("Historique", new EcranHistorique.page());
-        onglets.addTab("Tarifs", new EcranTarifs.page());
+        // À réactiver quand EcranStats et EcranHistorique existeront
+        // onglets.addTab("Stats", new EcranStats.page());
+        // onglets.addTab("Historique", new EcranHistorique.page());
+        onglets.addTab("Places", new EcranPlaces());
+        onglets.addTab("Tarifs", new EcranTarifs());
 
         add(onglets, BorderLayout.CENTER);
     }
