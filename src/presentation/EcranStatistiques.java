@@ -114,8 +114,9 @@ public class EcranStatistiques extends JPanel {
     private void afficherAbonnes() throws SQLException {
         int motos = dao.compterAbonnes(TypeVehicule.MOTO);
         int voitures = dao.compterAbonnes(TypeVehicule.VOITURE);
+                int camions = dao.compterAbonnes(TypeVehicule.CAMION);
         lblAbonnes.setText("Abonnés valides : Moto " + motos + "   Voiture " + voitures
-                + "   Total " + (motos + voitures));
+                + "   Camion " + camions + "   Total " + (motos + voitures + camions));
     }
 
     private void afficherRecettes() throws SQLException {
