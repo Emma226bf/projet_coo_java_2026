@@ -1,11 +1,12 @@
 package metier;
+// ibrahim
 
 public class Tarif {
     private TypeVehicule typeVehicule;
     private int prixHeure;
     private int prixAbonnement;
 
-    // constructeur et getters
+    // constructeur et accesseurs
         public Tarif(TypeVehicule typeVehicule, int prixHeure, int prixAbonnement) {
         this.typeVehicule = typeVehicule;
         this.prixHeure = prixHeure;

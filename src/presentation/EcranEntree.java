@@ -3,6 +3,8 @@ package presentation;
 
 import donnees.TicketDAO;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.sql.SQLException;
@@ -48,6 +50,13 @@ public class EcranEntree extends JPanel {
             @Override
             public void focusLost(FocusEvent e) {
                 afficherStatut();
+            }
+        });
+        // Recharge les places quand l'onglet s'ouvre : une sortie a pu en libérer une
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                chargerPlaces();
             }
         });
         chargerPlaces();
