@@ -120,7 +120,7 @@ public class ServiceAbonnement {
     // ---------- Vérifications ----------
 
     public int lirePrix(TypeVehicule type) throws SaisieException, SQLException {
-        int prix = type == TypeVehicule.CAMION ? 0 : dao.lirePrixAbonnement(type);
+        int prix = dao.lirePrixAbonnement(type);
         if (prix <= 0) {
             throw new SaisieException(Champ.TYPE,
                     "Aucun abonnement n’est prévu pour ce type de véhicule.");
